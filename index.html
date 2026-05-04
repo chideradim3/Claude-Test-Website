@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GoCardless — There's a Better Way to Get Paid</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=Instrument+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --dark: #1c1b18;
+      --lime: #CDFA50;
+      --yellow: #F2E14A;
+      --warm-bg: #f5f4f0;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Instrument Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      color: var(--dark);
+      background: #fff;
+      -webkit-font-smoothing: antialiased;
+      font-size: 16px;
+      line-height: 22px;
+      overflow-x: hidden;
+    }
+    .display { font-family: 'Syne', sans-serif; font-weight: 800; letter-spacing: -0.03em; line-height: 0.92; }
+    .heading  { font-family: 'Syne', sans-serif; font-weight: 800; letter-spacing: -0.025em; line-height: 1.05; }
+
+    /* ── Buttons ── */
+    .btn-lime {
+      background: var(--lime); color: var(--dark);
+      font-family: 'Instrument Sans', sans-serif; font-weight: 600; font-size: 15px;
+      padding: 12px 24px; border-radius: 6px; border: none; cursor: pointer;
+      text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: background 0.15s ease, transform 0.1s ease; white-space: nowrap;
+    }
+    .btn-lime:hover { background: #bff036; }
+    .btn-lime:active { transform: scale(0.98); }
+
+    .btn-ghost {
+      background: transparent; color: rgba(255,255,255,0.85);
+      font-family: 'Instrument Sans', sans-serif; font-weight: 500; font-size: 15px;
+      padding: 11px 24px; border-radius: 6px; border: 1.5px solid rgba(255,255,255,0.22);
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+      transition: border-color 0.15s, background 0.15s, color 0.15s; white-space: nowrap;
+    }
+    .btn-ghost:hover { border-color: rgba(255,255,255,0.6); color: white; background: rgba(255,255,255,0.05); }
+
+    /* ── Nav ── */
+    nav {
+      background: var(--dark);
+      position: sticky; top: 0; z-index: 100;
+      border-bottom: 1px solid rgba(255,255,255,0.07);
+    }
+    .nav-inner {
+      max-width: 1200px; margin: 0 auto; padding: 0 28px;
+      height: 62px; display: flex; align-items: center; justify-content: space-between; gap: 20px;
+    }
+    .nav-logo {
+      display: flex; align-items: center; gap: 9px;
+      text-decoration: none; flex-shrink: 0;
+    }
+    .nav-logo-text { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 17px; color: white; letter-spacing: -0.01em; }
+    .nav-links { display: flex; align-items: center; gap: 2px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14.5px; font-weight: 500;
+      padding: 7px 13px; border-radius: 6px; white-space: nowrap;
+      transition: color 0.15s, background 0.15s;
+    }
+    .nav-links a:hover { color: white; background: rgba(255,255,255,0.07); }
+    .nav-ctas { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
+    .nav-signin { color: rgba(255,255,255,0.7); text-decoration: none; font-size: 14.5px; font-weight: 500; transition: color 0.15s; }
+    .nav-signin:hover { color: white; }
+
+    /* ── Hero ── */
+    .hero { background: var(--dark); padding: 76px 28px 72px; position: relative; overflow: hidden; }
+    .hero-inner { max-width: 1200px; margin: 0 auto; position: relative; z-index: 10; }
+    .hero-play { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 38px; cursor: pointer; }
+    .play-circle {
+      width: 52px; height: 52px; background: var(--lime); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+      transition: transform 0.2s ease, background 0.15s;
+    }
+    .play-circle:hover { transform: scale(1.1); background: #bff036; }
+    .hero-play-label { color: rgba(255,255,255,0.55); font-size: 14px; font-weight: 500; letter-spacing: 0.02em; }
+    .hero-headline {
+      font-family: 'Syne', sans-serif; font-weight: 700;
+      font-size: clamp(38px, 7vw, 88px);
+      line-height: 0.92; letter-spacing: -0.038em;
+      text-transform: uppercase;
+      color: white;
+      margin-bottom: 46px;
+      text-align: center; width: 100%;
+    }
+    .hero-bottom {
+      display: flex; align-items: flex-end; justify-content: space-between;
+      gap: 40px; flex-wrap: wrap; margin-bottom: 60px;
+    }
+    .hero-sub { color: rgba(255,255,255,0.58); font-size: 17.5px; line-height: 1.68; max-width: 430px; }
+    .hero-ctas { display: flex; gap: 12px; align-items: center; flex-shrink: 0; }
+
+    /* ── Hero animated background ── */
+    .hero-bg-glow {
+      position: absolute; inset: 0; pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 30%, rgba(99,102,241,0.07) 0%, transparent 70%),
+        radial-gradient(ellipse 60% 50% at 80% 70%, rgba(244,63,94,0.07) 0%, transparent 70%);
+    }
+    .hero-shape-wrap {
+      position: absolute;
+      opacity: 0;
+      animation: shapeEntry 2.4s cubic-bezier(0.23, 0.86, 0.39, 0.96) forwards;
+      animation-delay: var(--d, 0s);
+    }
+    .hero-shape-inner {
+      border-radius: 9999px;
+      backdrop-filter: blur(2px);
+      -webkit-backdrop-filter: blur(2px);
+      border: 2px solid rgba(255,255,255,0.15);
+      box-shadow: 0 8px 32px rgba(255,255,255,0.08);
+      position: relative;
+      animation: shapeFloat 12s ease-in-out infinite;
+      animation-delay: var(--d, 0s);
+    }
+    .hero-shape-inner::after {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: 9999px;
+      background: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.18), transparent 70%);
+    }
+    @keyframes shapeEntry {
+      from { opacity: 0; transform: translateY(-150px) rotate(var(--rs, -15deg)); }
+      to   { opacity: 1; transform: translateY(0)     rotate(var(--re, 0deg));  }
+    }
+    @keyframes shapeFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%      { transform: translateY(15px); }
+    }
+    .stats-row {
+      border-top: 1px solid rgba(255,255,255,0.11); padding-top: 42px;
+      display: flex; flex-wrap: wrap; gap: 0;
+    }
+    .stat-col { padding-right: 50px; padding-bottom: 8px; }
+    .stat-col + .stat-col { padding-left: 50px; border-left: 1px solid rgba(255,255,255,0.11); }
+    .stat-lbl { color: rgba(255,255,255,0.38); font-size: 11.5px; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 9px; }
+    .stat-val { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 40px; color: white; letter-spacing: -0.025em; line-height: 1; }
+    .stat-val sup { color: var(--lime); font-size: 0.52em; vertical-align: super; }
+
+    /* ── Trust bar ── */
+    .trust-bar { background: #222018; padding: 26px 28px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+    .trust-inner { max-width: 1200px; margin: 0 auto; }
+    .trust-lbl { color: rgba(255,255,255,0.32); font-size: 11.5px; text-align: center; text-transform: uppercase; letter-spacing: 0.07em; margin-bottom: 18px; }
+    .trust-logos { display: flex; align-items: center; justify-content: center; gap: 48px; flex-wrap: wrap; }
+    .trust-logo { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 14.5px; color: rgba(255,255,255,0.3); letter-spacing: -0.01em; transition: color 0.15s; cursor: default; }
+    .trust-logo:hover { color: rgba(255,255,255,0.6); }
+
+    /* ── ACH section (dark) ── */
+    .ach-section { background: var(--dark); padding: 92px 28px; }
+    .ach-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .ach-tag {
+      display: inline-flex; align-items: center;
+      background: rgba(205,250,80,0.09); border: 1px solid rgba(205,250,80,0.2);
+      border-radius: 5px; padding: 5px 12px; margin-bottom: 24px;
+    }
+    .ach-tag span { color: var(--lime); font-size: 11.5px; font-weight: 600; letter-spacing: 0.07em; text-transform: uppercase; }
+    .ach-h { color: white; font-size: clamp(30px, 4vw, 50px); margin-bottom: 22px; }
+    .ach-body { color: rgba(255,255,255,0.55); font-size: 17px; line-height: 1.74; margin-bottom: 36px; }
+    .ach-checks { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 38px; }
+    .ach-check { display: flex; align-items: flex-start; gap: 13px; color: rgba(255,255,255,0.7); font-size: 15px; line-height: 1.5; }
+    .chk {
+      width: 20px; height: 20px; background: var(--lime); border-radius: 50%;
+      display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 1px;
+    }
+
+    /* Dashboard mockup */
+    .dash-wrap { position: relative; padding-bottom: 30px; padding-right: 30px; }
+    .dash-card {
+      background: #222019; border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 18px; padding: 26px;
+    }
+    .dash-hdr { padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.07); margin-bottom: 18px; }
+    .dash-lbl { color: rgba(255,255,255,0.36); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+    .dash-total { font-family: 'Syne', sans-serif; font-size: 29px; font-weight: 800; color: white; letter-spacing: -0.02em; }
+    .badge-g { background: rgba(205,250,80,0.14); color: var(--lime); font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin-left: 8px; }
+    .dash-rows { display: flex; flex-direction: column; gap: 9px; }
+    .dash-row {
+      display: flex; align-items: center; justify-content: space-between;
+      background: rgba(255,255,255,0.038); border: 1px solid rgba(255,255,255,0.05);
+      border-radius: 11px; padding: 11px 14px;
+    }
+    .dash-rl { display: flex; align-items: center; gap: 12px; }
+    .avt { width: 35px; height: 35px; border-radius: 8px; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 13px; flex-shrink: 0; }
+    .dash-name { color: white; font-size: 13px; font-weight: 500; line-height: 1.25; }
+    .dash-sub { color: rgba(255,255,255,0.36); font-size: 11px; margin-top: 1px; }
+    .dash-rr { text-align: right; }
+    .dash-amt { color: white; font-size: 13px; font-weight: 600; margin-bottom: 3px; }
+    .b-col { background: rgba(205,250,80,0.12); color: var(--lime); font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
+    .b-pen { background: rgba(255,160,50,0.12); color: #ffa040; font-size: 10.5px; font-weight: 600; padding: 2px 7px; border-radius: 4px; }
+    .dash-float {
+      position: absolute; bottom: -22px; right: -22px;
+      background: var(--lime); border-radius: 14px; padding: 15px 20px;
+      box-shadow: 0 14px 44px rgba(0,0,0,0.45);
+    }
+    .dash-fl-lbl { color: rgba(28,27,24,0.58); font-size: 10.5px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .dash-fl-val { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: var(--dark); letter-spacing: -0.025em; }
+
+    /* ── Features (warm bg) ── */
+    .features-section { background: var(--warm-bg); padding: 92px 28px; }
+    .features-inner { max-width: 1200px; margin: 0 auto; }
+    .eyebrow { color: rgba(28,27,24,0.42); font-size: 11.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 13px; }
+    .sec-h { color: var(--dark); font-size: clamp(30px, 4vw, 50px); margin-bottom: 15px; }
+    .sec-sub { color: rgba(28,27,24,0.55); font-size: 17.5px; line-height: 1.67; max-width: 540px; }
+    .features-hdr { margin-bottom: 52px; }
+    .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 17px; }
+    .feat-card {
+      background: white; border: 1px solid #e8e6e0; border-radius: 14px; padding: 28px;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+    .feat-card:hover { border-color: #b6de28; box-shadow: 0 4px 28px rgba(180,220,30,0.12); }
+    .feat-icon { width: 44px; height: 44px; background: var(--dark); border-radius: 10px; display: flex; align-items: center; justify-content: center; margin-bottom: 20px; }
+    .feat-title { font-family: 'Syne', sans-serif; font-size: 19px; font-weight: 700; color: var(--dark); letter-spacing: -0.01em; margin-bottom: 10px; }
+    .feat-body { color: rgba(28,27,24,0.56); font-size: 14.5px; line-height: 1.7; }
+
+    /* ── Integrations (white) ── */
+    .int-section { background: white; padding: 92px 28px; border-top: 1px solid #eae8e2; }
+    .int-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 88px; align-items: center; }
+    .int-h { color: var(--dark); font-size: clamp(28px, 3.5vw, 44px); margin-bottom: 18px; }
+    .int-body { color: rgba(28,27,24,0.55); font-size: 17px; line-height: 1.74; margin-bottom: 32px; }
+    .int-link {
+      color: var(--dark); font-size: 15px; font-weight: 600; text-decoration: none;
+      display: inline-flex; align-items: center; gap: 7px;
+      border-bottom: 2px solid var(--lime); padding-bottom: 2px; transition: opacity 0.15s;
+    }
+    .int-link:hover { opacity: 0.68; }
+    .int-logos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .int-logo {
+      background: var(--warm-bg); border: 1px solid #e6e4de; border-radius: 10px;
+      padding: 15px 10px; text-align: center; font-size: 13px; font-weight: 600;
+      color: rgba(28,27,24,0.62); transition: border-color 0.15s, color 0.15s;
+    }
+    .int-logo:hover { border-color: #b6de28; color: var(--dark); }
+    .int-logo.cta { background: var(--lime); border-color: var(--lime); color: var(--dark); font-weight: 700; }
+
+    /* ── Testimonial (yellow) ── */
+    .testi-section { background: var(--yellow); padding: 92px 28px; }
+    .testi-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 68px; align-items: center; }
+    .tcard-wrap { position: relative; padding-bottom: 24px; padding-right: 24px; }
+    .tcard { background: var(--dark); border-radius: 20px; padding: 28px; box-shadow: 12px 12px 0 #d4c82a; }
+    .tcard-hdr { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid rgba(255,255,255,0.07); }
+    .tcard-icon { width: 40px; height: 40px; background: var(--lime); border-radius: 9px; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .tcard-title { color: white; font-size: 13px; font-weight: 600; }
+    .tcard-sub { color: rgba(255,255,255,0.42); font-size: 11.5px; margin-top: 2px; }
+    .tm-big { background: rgba(255,255,255,0.05); border-radius: 11px; padding: 14px 16px; margin-bottom: 11px; }
+    .tm-lbl { color: rgba(255,255,255,0.36); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 5px; }
+    .tm-val { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; color: white; letter-spacing: -0.02em; }
+    .tm-up { color: var(--lime); font-size: 12px; font-weight: 600; margin-left: 6px; }
+    .tm-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .tm-sm { background: rgba(255,255,255,0.05); border-radius: 11px; padding: 13px 14px; }
+    .tm-sm.lime { background: rgba(205,250,80,0.1); border: 1px solid rgba(205,250,80,0.18); }
+    .tm-sm-lbl { color: rgba(255,255,255,0.36); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 4px; }
+    .tm-sm-val { color: white; font-size: 19px; font-weight: 700; }
+    .tm-sm-val.lime { color: var(--lime); }
+    .qmark { color: rgba(28,27,24,0.17); margin-bottom: 22px; }
+    .qtext {
+      font-family: 'Syne', sans-serif; font-size: clamp(19px, 2.5vw, 27px);
+      font-weight: 700; color: var(--dark); line-height: 1.33; letter-spacing: -0.015em; margin-bottom: 30px;
+    }
+    .qauthor { display: flex; align-items: center; gap: 14px; }
+    .qavt { width: 48px; height: 48px; background: var(--dark); border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .qname { font-weight: 700; color: var(--dark); font-size: 15px; }
+    .qrole { color: rgba(28,27,24,0.52); font-size: 13.5px; margin-top: 2px; }
+
+    /* ── CTA ── */
+    .cta-section { background: var(--dark); padding: 104px 28px; text-align: center; }
+    .cta-inner { max-width: 680px; margin: 0 auto; }
+    .cta-h { color: white; font-size: clamp(36px, 5.5vw, 68px); margin-bottom: 18px; }
+    .cta-sub { color: rgba(255,255,255,0.52); font-size: 17.5px; line-height: 1.67; margin-bottom: 42px; }
+    .cta-btns { display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .cta-fine { color: rgba(255,255,255,0.26); font-size: 13px; margin-top: 22px; }
+
+    /* ── Footer ── */
+    footer { background: #131210; padding: 60px 28px 36px; border-top: 1px solid rgba(255,255,255,0.05); }
+    .foot-inner { max-width: 1200px; margin: 0 auto; }
+    .foot-top { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 40px; margin-bottom: 54px; }
+    .foot-brand-desc { color: rgba(255,255,255,0.4); font-size: 13.5px; line-height: 1.74; margin: 14px 0 22px; max-width: 225px; }
+    .foot-socials { display: flex; gap: 9px; }
+    .foot-social {
+      width: 34px; height: 34px; background: rgba(255,255,255,0.07); border-radius: 7px;
+      display: flex; align-items: center; justify-content: center; text-decoration: none; transition: background 0.15s;
+    }
+    .foot-social:hover { background: rgba(255,255,255,0.13); }
+    .foot-col-title { color: rgba(255,255,255,0.85); font-size: 13px; font-weight: 600; margin-bottom: 15px; letter-spacing: 0.01em; }
+    .foot-links { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .foot-links a { color: rgba(255,255,255,0.4); text-decoration: none; font-size: 13px; transition: color 0.15s; }
+    .foot-links a:hover { color: rgba(255,255,255,0.78); }
+    .foot-bottom { border-top: 1px solid rgba(255,255,255,0.07); padding-top: 24px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .foot-copy { color: rgba(255,255,255,0.26); font-size: 13px; }
+    .foot-legal { display: flex; gap: 24px; }
+    .foot-legal a { color: rgba(255,255,255,0.26); text-decoration: none; font-size: 13px; transition: color 0.15s; }
+    .foot-legal a:hover { color: rgba(255,255,255,0.52); }
+  </style>
+</head>
+<body>
+
+<!-- ═══ NAV ═══ -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <svg width="26" height="26" viewBox="0 0 26 26" fill="none">
+        <circle cx="13" cy="13" r="13" fill="#CDFA50"/>
+        <path d="M7 13C7 9.686 9.686 7 13 7C15.2 7 17.1 8.12 18.15 9.82L20.52 8.25C19.04 5.87 16.2 4.2 13 4.2C8.03 4.2 4 8.03 4 13C4 17.97 8.03 21.8 13 21.8C16.2 21.8 19.04 20.13 20.52 17.75L18.15 16.18C17.1 17.88 15.2 19 13 19C9.686 19 7 16.314 7 13Z" fill="#1c1b18"/>
+        <path d="M13 10.5C11.619 10.5 10.5 11.619 10.5 13C10.5 14.381 11.619 15.5 13 15.5H18.5V13H16V14.2H13C12.338 14.2 11.8 13.662 11.8 13C11.8 12.338 12.338 11.8 13 11.8H18.5V10.5H13Z" fill="#1c1b18"/>
+      </svg>
+      <span class="nav-logo-text">GoCardless</span>
+    </a>
+
+    <ul class="nav-links">
+      <li><a href="#">Products</a></li>
+      <li><a href="#">Customers</a></li>
+      <li><a href="#">Pricing</a></li>
+      <li><a href="#">Partners</a></li>
+      <li><a href="#">Resources</a></li>
+    </ul>
+
+    <div class="nav-ctas">
+      <a href="#" class="nav-signin">Sign in</a>
+      <a href="#" class="btn-lime" style="font-size: 14px; padding: 10px 20px;">Get started free</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ HERO ═══ -->
+<section class="hero">
+
+  <!-- Ambient glow -->
+  <div class="hero-bg-glow"></div>
+
+  <!-- Animated pill shapes -->
+  <!-- indigo · left · upper-mid -->
+  <div class="hero-shape-wrap" style="--rs:-3deg;--re:12deg;--d:0.3s;left:-5%;top:20%;">
+    <div class="hero-shape-inner" style="width:600px;height:140px;background:linear-gradient(to right,rgba(99,102,241,0.15),transparent);"></div>
+  </div>
+  <!-- rose · right · lower -->
+  <div class="hero-shape-wrap" style="--rs:-30deg;--re:-15deg;--d:0.5s;right:0%;top:68%;">
+    <div class="hero-shape-inner" style="width:500px;height:120px;background:linear-gradient(to right,rgba(244,63,94,0.15),transparent);"></div>
+  </div>
+  <!-- violet · left · bottom -->
+  <div class="hero-shape-wrap" style="--rs:-23deg;--re:-8deg;--d:0.4s;left:10%;bottom:8%;">
+    <div class="hero-shape-inner" style="width:300px;height:80px;background:linear-gradient(to right,rgba(139,92,246,0.15),transparent);"></div>
+  </div>
+  <!-- amber · right · upper -->
+  <div class="hero-shape-wrap" style="--rs:5deg;--re:20deg;--d:0.6s;right:20%;top:12%;">
+    <div class="hero-shape-inner" style="width:200px;height:60px;background:linear-gradient(to right,rgba(245,158,11,0.15),transparent);"></div>
+  </div>
+  <!-- cyan · left · top -->
+  <div class="hero-shape-wrap" style="--rs:-40deg;--re:-25deg;--d:0.7s;left:25%;top:8%;">
+    <div class="hero-shape-inner" style="width:150px;height:40px;background:linear-gradient(to right,rgba(6,182,212,0.15),transparent);"></div>
+  </div>
+
+  <div class="hero-inner">
+    <div class="hero-play">
+      <div class="play-circle">
+        <svg width="16" height="18" viewBox="0 0 16 18" fill="none">
+          <path d="M2 1.5L14.5 9L2 16.5V1.5Z" fill="#1c1b18"/>
+        </svg>
+      </div>
+      <span class="hero-play-label">Watch how it works</span>
+    </div>
+
+    <h1 class="hero-headline display">There's a better way to get paid.</h1>
+
+    <div class="hero-bottom">
+      <p class="hero-sub">
+        GoCardless makes it easy to collect recurring and one-off payments globally — with lower failure rates, fewer fees, and less admin.
+      </p>
+      <div class="hero-ctas">
+        <a href="#" class="btn-lime" style="font-size: 15.5px; padding: 13px 28px;">Get started free</a>
+        <a href="#" class="btn-ghost" style="font-size: 15.5px; padding: 12px 28px;">See how it works</a>
+      </div>
+    </div>
+
+    <div class="stats-row">
+      <div class="stat-col">
+        <div class="stat-lbl">Businesses trust us</div>
+        <div class="stat-val">90,000<sup>+</sup></div>
+      </div>
+      <div class="stat-col">
+        <div class="stat-lbl">Payments processed</div>
+        <div class="stat-val">$40bn<sup>+</sup></div>
+      </div>
+      <div class="stat-col">
+        <div class="stat-lbl">Countries supported</div>
+        <div class="stat-val">30<sup>+</sup></div>
+      </div>
+      <div class="stat-col">
+        <div class="stat-lbl">Payment success rate</div>
+        <div class="stat-val">97<sup>%+</sup></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TRUST BAR ═══ -->
+<div class="trust-bar">
+  <div class="trust-inner">
+    <p class="trust-lbl">Used by 90,000+ businesses — small to enterprise size</p>
+    <div class="trust-logos">
+      <span class="trust-logo">Docusign</span>
+      <span class="trust-logo">TripAdvisor</span>
+      <span class="trust-logo">Calendly</span>
+      <span class="trust-logo">Xero</span>
+      <span class="trust-logo">Zuora</span>
+      <span class="trust-logo">Recurly</span>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ACH PULL PAYMENTS ═══ -->
+<section class="ach-section">
+  <div class="ach-inner">
+    <div>
+      <div class="ach-tag"><span>ACH Pull Payments</span></div>
+      <h2 class="heading ach-h">ACH Pull Payments<br>as they should be.</h2>
+      <p class="ach-body">Pull funds directly from your customers' bank accounts with no cards, no chargebacks, and no surprises. Reliable, low-cost bank-to-bank payments.</p>
+      <ul class="ach-checks">
+        <li class="ach-check">
+          <span class="chk"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#1c1b18" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Lower fees than card payments — save up to 56%
+        </li>
+        <li class="ach-check">
+          <span class="chk"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#1c1b18" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Automatic retry for failed payments at the optimal time
+        </li>
+        <li class="ach-check">
+          <span class="chk"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#1c1b18" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          Real-time payment notifications and webhooks
+        </li>
+        <li class="ach-check">
+          <span class="chk"><svg width="10" height="8" viewBox="0 0 10 8" fill="none"><path d="M1 4L3.5 6.5L9 1" stroke="#1c1b18" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+          No chargebacks — disputes handled automatically
+        </li>
+      </ul>
+      <a href="#" class="btn-lime">Learn about ACH payments</a>
+    </div>
+
+    <div class="dash-wrap">
+      <div class="dash-card">
+        <div class="dash-hdr">
+          <div class="dash-lbl">Total collected this month</div>
+          <div class="dash-total">$284,950 <span class="badge-g">↑ 12.4%</span></div>
+        </div>
+        <div class="dash-rows">
+          <div class="dash-row">
+            <div class="dash-rl">
+              <div class="avt" style="background:#CDFA50;color:#1c1b18;">A</div>
+              <div><div class="dash-name">Acme Corp</div><div class="dash-sub">Subscription · Monthly</div></div>
+            </div>
+            <div class="dash-rr"><div class="dash-amt">$4,200.00</div><span class="b-col">Collected</span></div>
+          </div>
+          <div class="dash-row">
+            <div class="dash-rl">
+              <div class="avt" style="background:rgba(255,255,255,0.1);color:white;">T</div>
+              <div><div class="dash-name">TechFlow Inc</div><div class="dash-sub">Invoice · One-off</div></div>
+            </div>
+            <div class="dash-rr"><div class="dash-amt">$12,500.00</div><span class="b-pen">Pending</span></div>
+          </div>
+          <div class="dash-row">
+            <div class="dash-rl">
+              <div class="avt" style="background:rgba(255,255,255,0.1);color:white;">S</div>
+              <div><div class="dash-name">SaaS Platform</div><div class="dash-sub">Subscription · Annual</div></div>
+            </div>
+            <div class="dash-rr"><div class="dash-amt">$18,000.00</div><span class="b-col">Collected</span></div>
+          </div>
+          <div class="dash-row">
+            <div class="dash-rl">
+              <div class="avt" style="background:rgba(255,255,255,0.1);color:white;">M</div>
+              <div><div class="dash-name">MediCorp</div><div class="dash-sub">Variable · Usage-based</div></div>
+            </div>
+            <div class="dash-rr"><div class="dash-amt">$3,840.00</div><span class="b-col">Collected</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="dash-float">
+        <div class="dash-fl-lbl">Success rate</div>
+        <div class="dash-fl-val">97.9%</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ FEATURES ═══ -->
+<section class="features-section">
+  <div class="features-inner">
+    <div class="features-hdr">
+      <div class="eyebrow">Platform</div>
+      <h2 class="heading sec-h">Everything your business needs</h2>
+      <p class="sec-sub">One platform to collect, reconcile, and manage all your payments — no matter how complex your billing model.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="2" y="4" width="16" height="12" rx="2" stroke="#CDFA50" stroke-width="1.4"/>
+            <path d="M2 8H18" stroke="#CDFA50" stroke-width="1.4"/>
+            <rect x="5" y="11" width="4" height="2" rx="1" fill="#CDFA50"/>
+          </svg>
+        </div>
+        <div class="feat-title">Instant Bank Pay</div>
+        <div class="feat-body">Let customers pay instantly from their bank account. No card needed — funds settle in minutes with no chargebacks.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M5 10C5 7.239 7.239 5 10 5C12.761 5 15 7.239 15 10C15 12.761 12.761 15 10 15" stroke="#CDFA50" stroke-width="1.4" stroke-linecap="round"/>
+            <path d="M10 5V3M10 17V15M3 10H5M15 10H17" stroke="#CDFA50" stroke-width="1.4" stroke-linecap="round"/>
+            <circle cx="10" cy="10" r="2" fill="#CDFA50"/>
+          </svg>
+        </div>
+        <div class="feat-title">Variable Payments</div>
+        <div class="feat-body">Collect exactly the amount owed each cycle. Perfect for usage-based or metered billing without manual work.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="7" stroke="#CDFA50" stroke-width="1.4"/>
+            <path d="M10 6V10L13 13" stroke="#CDFA50" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="feat-title">Smart Retries</div>
+        <div class="feat-body">Automatically retry failed payments at the optimal moment using intelligent timing to maximize collection rates.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="7" stroke="#CDFA50" stroke-width="1.4"/>
+            <path d="M7 10H13M10 7V13" stroke="#CDFA50" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="feat-title">Global Coverage</div>
+        <div class="feat-body">Collect from 30+ countries across ACH, BACS, SEPA and more — one integration, worldwide payments reach.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M4 4.5L10 3L16 4.5V11C16 14.2 13.5 17 10 17C6.5 17 4 14.2 4 11V4.5Z" stroke="#CDFA50" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M7.5 10L9.5 12L12.5 8" stroke="#CDFA50" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="feat-title">Fraud Protection</div>
+        <div class="feat-body">Advanced fraud detection with real-time monitoring protects your business and customers around the clock.</div>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <rect x="3" y="3" width="6" height="6" rx="1.5" stroke="#CDFA50" stroke-width="1.4"/>
+            <rect x="11" y="3" width="6" height="6" rx="1.5" stroke="#CDFA50" stroke-width="1.4"/>
+            <rect x="3" y="11" width="6" height="6" rx="1.5" stroke="#CDFA50" stroke-width="1.4"/>
+            <path d="M11 14H17M14 11V17" stroke="#CDFA50" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="feat-title">API &amp; Integrations</div>
+        <div class="feat-body">Connect with 200+ platforms — CRMs, billing tools, and accounting software. Set up in minutes, not months.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ INTEGRATIONS ═══ -->
+<section class="int-section">
+  <div class="int-inner">
+    <div>
+      <div class="eyebrow">Connect</div>
+      <h2 class="heading int-h">Built to connect to the software you already use.</h2>
+      <p class="int-body">GoCardless integrates with 200+ platforms so you can automate your entire payments workflow without switching tools.</p>
+      <a href="#" class="int-link">
+        Explore all integrations
+        <svg width="15" height="15" viewBox="0 0 15 15" fill="none"><path d="M3 7.5H12M8.5 4L12 7.5L8.5 11" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    <div class="int-logos">
+      <div class="int-logo">Xero</div>
+      <div class="int-logo">QuickBooks</div>
+      <div class="int-logo">Salesforce</div>
+      <div class="int-logo">Zuora</div>
+      <div class="int-logo">Chargebee</div>
+      <div class="int-logo">Recurly</div>
+      <div class="int-logo">HubSpot</div>
+      <div class="int-logo">Slack</div>
+      <div class="int-logo cta">+200 more</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ TESTIMONIAL ═══ -->
+<section class="testi-section">
+  <div class="testi-inner">
+    <div class="tcard-wrap">
+      <div class="tcard">
+        <div class="tcard-hdr">
+          <div class="tcard-icon">
+            <svg width="18" height="18" viewBox="0 0 18 18" fill="none">
+              <rect x="1" y="3" width="16" height="12" rx="2" stroke="#1c1b18" stroke-width="1.4"/>
+              <path d="M1 7H17" stroke="#1c1b18" stroke-width="1.4"/>
+              <rect x="3" y="10" width="4" height="2" rx="1" fill="#1c1b18"/>
+            </svg>
+          </div>
+          <div>
+            <div class="tcard-title">GoCardless Dashboard</div>
+            <div class="tcard-sub">payments.gocardless.com</div>
+          </div>
+        </div>
+        <div class="tm-big">
+          <div class="tm-lbl">Monthly revenue</div>
+          <div class="tm-val">$128,440 <span class="tm-up">↑ 24%</span></div>
+        </div>
+        <div class="tm-row">
+          <div class="tm-sm">
+            <div class="tm-sm-lbl">Payments</div>
+            <div class="tm-sm-val">3,248</div>
+          </div>
+          <div class="tm-sm lime">
+            <div class="tm-sm-lbl">Success rate</div>
+            <div class="tm-sm-val lime">98.2%</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <svg class="qmark" width="44" height="32" viewBox="0 0 44 32" fill="none">
+        <path d="M0 32V19.2C0 8.533 5.867 2.133 17.6 0L20.267 4.267C15.467 5.6 12.8 8.533 12.8 12.8H19.2V32H0ZM24 32V19.2C24 8.533 29.867 2.133 41.6 0L44.267 4.267C39.467 5.6 36.8 8.533 36.8 12.8H43.2V32H24Z" fill="currentColor"/>
+      </svg>
+      <blockquote class="qtext">"Paying with a low-cost method like ACH really makes a big difference for customers. It allows our company to reduce costs, and as a result, save money stays in the local economy."</blockquote>
+      <div class="qauthor">
+        <div class="qavt"><span style="color:#CDFA50;font-weight:700;font-size:14px;">MR</span></div>
+        <div>
+          <div class="qname">Maria Rodriguez</div>
+          <div class="qrole">CFO, LocalBusiness Co.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══ CTA ═══ -->
+<section class="cta-section">
+  <div class="cta-inner">
+    <h2 class="display cta-h">Start collecting payments a smarter way.</h2>
+    <p class="cta-sub">Join 90,000+ businesses that trust GoCardless for reliable, low-cost bank-to-bank payments worldwide.</p>
+    <div class="cta-btns">
+      <a href="#" class="btn-lime" style="font-size: 16px; padding: 15px 36px;">Get started free</a>
+      <a href="#" class="btn-ghost" style="font-size: 16px; padding: 14px 36px;">Talk to sales</a>
+    </div>
+    <p class="cta-fine">No credit card required · Setup in minutes</p>
+  </div>
+</section>
+
+<!-- ═══ FOOTER ═══ -->
+<footer>
+  <div class="foot-inner">
+    <div class="foot-top">
+      <div>
+        <a href="#" class="nav-logo" style="text-decoration:none;display:inline-flex;align-items:center;gap:9px;">
+          <svg width="24" height="24" viewBox="0 0 26 26" fill="none">
+            <circle cx="13" cy="13" r="13" fill="#CDFA50"/>
+            <path d="M7 13C7 9.686 9.686 7 13 7C15.2 7 17.1 8.12 18.15 9.82L20.52 8.25C19.04 5.87 16.2 4.2 13 4.2C8.03 4.2 4 8.03 4 13C4 17.97 8.03 21.8 13 21.8C16.2 21.8 19.04 20.13 20.52 17.75L18.15 16.18C17.1 17.88 15.2 19 13 19C9.686 19 7 16.314 7 13Z" fill="#1c1b18"/>
+            <path d="M13 10.5C11.619 10.5 10.5 11.619 10.5 13C10.5 14.381 11.619 15.5 13 15.5H18.5V13H16V14.2H13C12.338 14.2 11.8 13.662 11.8 13C11.8 12.338 12.338 11.8 13 11.8H18.5V10.5H13Z" fill="#1c1b18"/>
+          </svg>
+          <span style="font-family:'Syne',sans-serif;font-weight:700;font-size:15.5px;color:white;letter-spacing:-0.01em;">GoCardless</span>
+        </a>
+        <p class="foot-brand-desc">The global bank payment network. Collect recurring and one-off payments from anywhere in the world.</p>
+        <div class="foot-socials">
+          <a href="#" class="foot-social"><svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,0.52)"><path d="M23 3a10.9 10.9 0 01-3.14 1.53 4.48 4.48 0 00-7.86 3v1A10.66 10.66 0 013 4s-4 9 5 13a11.64 11.64 0 01-7 2c9 5 20 0 20-11.5a4.5 4.5 0 00-.08-.83A7.72 7.72 0 0023 3z"/></svg></a>
+          <a href="#" class="foot-social"><svg width="14" height="14" viewBox="0 0 24 24" fill="rgba(255,255,255,0.52)"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg></a>
+          <a href="#" class="foot-social"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="rgba(255,255,255,0.52)" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1112.63 8 4 4 0 0116 11.37zM17.5 6.5h.01"/></svg></a>
+        </div>
+      </div>
+      <div>
+        <div class="foot-col-title">Products</div>
+        <ul class="foot-links">
+          <li><a href="#">Instant Bank Pay</a></li>
+          <li><a href="#">Recurring Payments</a></li>
+          <li><a href="#">ACH Payments</a></li>
+          <li><a href="#">Pix Payments</a></li>
+          <li><a href="#">Variable Payments</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-col-title">Company</div>
+        <ul class="foot-links">
+          <li><a href="#">About us</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Careers</a></li>
+          <li><a href="#">Press</a></li>
+          <li><a href="#">Security</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-col-title">Developers</div>
+        <ul class="foot-links">
+          <li><a href="#">API Reference</a></li>
+          <li><a href="#">Documentation</a></li>
+          <li><a href="#">Integrations</a></li>
+          <li><a href="#">Status page</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+      <div>
+        <div class="foot-col-title">Support</div>
+        <ul class="foot-links">
+          <li><a href="#">Help Centre</a></li>
+          <li><a href="#">Contact us</a></li>
+          <li><a href="#">Pricing</a></li>
+          <li><a href="#">Regulatory info</a></li>
+          <li><a href="#">Trust Centre</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <p class="foot-copy">© 2025 GoCardless Ltd. All rights reserved.</p>
+      <div class="foot-legal">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Cookies</a>
+        <a href="#">Accessibility</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
